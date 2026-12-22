@@ -1,0 +1,13 @@
+# Local PostgreSQL for development:  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: srt
+      POSTGRES_PASSWORD: srtpass
+      POSTGRES_DB: srt_billing
+    ports: ["5432:5432"]
+    volumes: ["srt_pg:/var/lib/postgresql/data"]
+volumes:
+  srt_pg:
